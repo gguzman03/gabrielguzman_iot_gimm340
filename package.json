@@ -1,7 +1,28 @@
 {
+  "name": "internetofthingssystem_gimm340_gabrielguzman",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/gguzman03/gabrielguzman_iot_gimm340#readme",
+  "bugs": {
+    "url": "https://github.com/gguzman03/gabrielguzman_iot_gimm340/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gguzman03/gabrielguzman_iot_gimm340.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
   "dependencies": {
     "express": "^5.3.0",
     "multer": "^2.5.0",
     "mysql2": "^3.24.6"
-  }
+  },
+  "devDependencies": {},
+  "keywords": []
 }
