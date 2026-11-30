@@ -1,5 +1,5 @@
 import express from "express"; //Including the express library / package
-import 'dotenv/config';
+//import 'dotenv/config';
 
 
 const app = express();
