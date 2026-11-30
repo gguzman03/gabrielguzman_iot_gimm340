@@ -1,7 +1,7 @@
 
-const express = require("express"); //Including the express library / package
-const connection = require("./connection.js"); //Including the connection file we created
-const path = require("path"); //Including the path library
+import express from "express"; //Including the express library / package
+import connection from "./connection.js"; //Including the connection file we created
+import path from "path"; //Including the path library
 
 const app = express(); //Initalize the server
 
