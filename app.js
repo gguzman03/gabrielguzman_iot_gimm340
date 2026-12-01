@@ -7,7 +7,7 @@ import twilio from "twilio";
 
 const app = express();
 const port = Number(process.env.PORT || 3000);
-const twilio = twilio();
+//const twilio = twilio();
 
 app.use(express.static('public'));
 
