@@ -1,32 +1,13 @@
 import express from "express"; 
 import 'dotenv/config';
-import twilio from "twilio";
-
-
+import { sendTextMessage } from "./twilio";
 
 
 const app = express();
 const port = Number(process.env.PORT || 3000);
-//const twilio = twilio();
 
 app.use(express.static('public'));
 
-
-
-const client = twilio(
-    process.env.TWILIO_ACCOUNT_SID,
-    process.env.TWILIO_AUTH_TOKEN
-);
-
-async function sendTextMessage() {
-    const message = await client.messages.create({
-        body: "sms_internal_alerts",
-        from: process.env.TWILIO_PHONE_NUMBER,
-        to: process.env.MY_PHONE_NUMBER
-    });
-
-    console.log("SMS submitted:", message.sid);
-}
 
 //TODO: add input for temperature, humidity, soil moisture, and light level
 app.post("/sensor-data", async (req, res) => {
