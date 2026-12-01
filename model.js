@@ -1,5 +1,7 @@
 import { query } from './connection.js';
 
+
+//TODO: replace existing functions with custom ones 
 async function getAllCourses(parameters = {}) {
     let selectSql = `SELECT
             m.abbreviation AS major,
