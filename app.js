@@ -1,6 +1,6 @@
 import express from "express"; 
 import 'dotenv/config';
-import { sendTextMessage } from "./twilio";
+import { sendTextMessage } from "./twilio.js";
 
 
 const app = express();
