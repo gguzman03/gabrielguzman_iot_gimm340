@@ -1,27 +1,111 @@
-import express from "express"; 
+import express from "express";
 import 'dotenv/config';
-import { sendTextMessage } from "./twilio.js";
+import { sendSMS } from "./twilio.js";
 
 
 const app = express();
 const port = Number(process.env.PORT || 3000);
 
-app.use(express.static('public'));
+app.use(express.json());
 
 
-//TODO: add input for temperature, humidity, soil moisture, and light level
+
+const TEMPERATURE_LIMIT = 30;
+
+
+//TODO: polish the definitions of a "limit" for each of the values. currently,
+// dummy values are present. Also, find new purposes for each of these values.
+
+const MOISTURE_LIMIT = 30;
+const LIGHT_LIMIT = 30;
+const HUMIDITY_LIMIT = 30;
+
+//standard alert cooldown (5 min)
+//const ALERT_COOLDOWN = 5 * 60 * 1000;
+
+// alert cooldown value for testing purposes (30 sec)
+const ALERT_COOLDOWN = 30 * 1000;
+
+let lastAlertTime = 0;
+let alertInProgress = false;
+
+//test value
+app.post("/api/sensor", (req, res) => {
+    console.log(req.body);
+    res.json({
+        message: "Sensor data received"
+    });
+
+    //TODO: add more?
+});
+
+
+
 app.post("/sensor-data", async (req, res) => {
     const temperature = req.body.temperature;
 
+    const humidity = req.body.humidity;
+    const soilMoisture = req.body.moisture;
+    const lightLevel = req.body.light;
+
+    //temperature check
     if (
         typeof temperature !== "number" ||
         !Number.isFinite(temperature)
     ) {
+        //console.log("something went wrong with parsing the temperature");
         return res.status(400).json({
             error: "Invalid temperature"
         });
     }
+
+    //humidity check
+
+    if (
+        typeof humidity !== "number" ||
+        !Number.isFinite(humidity)
+    ) {
+        //console.log("something went wrong with parsing the humidity");
+        return res.status(400).json({
+            error: "Invalid humidity value"
+        });
+    }
+
+
+    //soil moisture check
+
+    if (
+        typeof soilMoisture !== "number" ||
+        !Number.isFinite(soilMoisture)
+    ) {
+        //console.log("something went wrong with parsing the soil moisture");
+        return res.status(400).json({
+            error: "Invalid soil moisture value"
+        });
+    }
+
+
+
+    //light level check
+
+    if (
+        typeof lightLevel !== "number" ||
+        !Number.isFinite(lightLevel)
+    ) {
+        //console.log("something went wrong with parsing the light level");
+        return res.status(400).json({
+            error: "Invalid light level value"
+        });
+    }
     const now = Date.now();
+
+    //debug
+
+    // console.log("made it past parsing. checking send conditions...");
+
+    // console.log(temperature > TEMPERATURE_LIMIT);
+    // console.log(!alertInProgress);
+    // console.log(now - lastAlertTime >= ALERT_COOLDOWN);
 
     if (
         temperature > TEMPERATURE_LIMIT &&
@@ -31,9 +115,11 @@ app.post("/sensor-data", async (req, res) => {
         alertInProgress = true;
 
         try {
-            await sendTextMessage();
+            console.log("sending sms...");
+            await sendSMS();
             lastAlertTime = Date.now();
         } catch (error) {
+            console.log("something went wrong with sending sms...");
             console.error("SMS error:", error.message);
         } finally {
             alertInProgress = false;
