@@ -8,6 +8,12 @@ const port = Number(process.env.PORT || 3000);
 
 app.use(express.json());
 
+app.post("/api/sensor", (req, res) => {
+    console.log(req.body);
+    res.json({
+        message: "Sensor data received"
+    });
+});
 
 
 const TEMPERATURE_LIMIT = 30;
@@ -29,15 +35,7 @@ const ALERT_COOLDOWN = 30 * 1000;
 let lastAlertTime = 0;
 let alertInProgress = false;
 
-//test value
-app.post("/api/sensor", (req, res) => {
-    console.log(req.body);
-    res.json({
-        message: "Sensor data received"
-    });
 
-    //TODO: add more?
-});
 
 
 
