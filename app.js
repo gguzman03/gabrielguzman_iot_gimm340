@@ -26,22 +26,22 @@ app.post("/api/sensor", (req, res) => {
 
 });
 
-app.get("/api/sensor", async (req, res) => {
-    try {
+// app.get("/api/sensor", async (req, res) => {
+//     try {
 
-        //const results = await getAllData();
-        // res.json(results);
-        res.json({
-            data: req.body
-        });
-    } catch (error) {
-        console.error(error);
+//         //const results = await getAllData();
+//         // res.json(results);
+//         res.json({
+//             data: req.body
+//         });
+//     } catch (error) {
+//         console.error(error);
 
-        res.status(500).json({
-            error: "Unable to retrieve sensor data"
-        });
-    }
-});
+//         res.status(500).json({
+//             error: "Unable to retrieve sensor data"
+//         });
+//     }
+// });
 
 
 
