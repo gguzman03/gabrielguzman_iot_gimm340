@@ -4,9 +4,8 @@ import { sendSMS } from "./twilio.js";
 import { getAllData } from "./model.js";
 
 const app = express();
-// const port = Number(process.env.PORT || 3000);
-//render port?
-const port = Number(443);
+const port = Number(process.env.PORT || 3000);
+
 
 app.use(express.json());
 
@@ -142,7 +141,7 @@ app.post("/sensor-data", async (req, res) => {
 
 //Starts the server
 app.listen(port, () => {
-    console.log("Server running on port 3000 (sent from app.js)");
+    console.log(`Server running on port ${port} (sent from app.js)`);
 });
 
 
