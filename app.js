@@ -18,7 +18,7 @@ app.post("/api/sensor", (req, res) => {
 app.get("/api/sensor", async (req, res) => {
     try {
 
-        const results = await getAllData();
+        //const results = await getAllData();
         res.json(results);
     } catch (error) {
         console.error(error);
