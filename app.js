@@ -10,9 +10,9 @@ const port = Number(process.env.PORT || 3000);
 app.use(express.json());
 
 app.post("/api/sensor", (req, res) => {
-    console.log(req.body);
+    //console.log(req.body);
     res.json({
-        message: "Sensor data received"
+        message: `Sensor data received. Data: ${req.body}`
     });
 });
 
