@@ -25,6 +25,7 @@ async function getAllData(parameters = {}){
  */
 
 //async function getAllFromTimeFrame()
+//async function getAllAboveValue()
 
 
 

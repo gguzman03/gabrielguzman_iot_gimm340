@@ -19,7 +19,8 @@ app.get("/api/sensor", async (req, res) => {
     try {
 
         //const results = await getAllData();
-        res.json(results);
+        // res.json(results);
+        res.json(req.body);
     } catch (error) {
         console.error(error);
 
