@@ -1,25 +1,30 @@
 import { query } from './connection.js';
 
-app.get("/api/sensor", async (req, res) => {
-    try {
-        
-        let sql = `
-            SELECT id, temperature, humidity, light, moisture, recorded_at
-            FROM iot_sensor_readings
-            ORDER BY recorded_at ASC;
-        `;
-        const results = await query(sql);
-        res.json(results);
-    } catch (error) {
-        console.error(error);
 
-        res.status(500).json({
-            error: "Unable to retrieve sensor data"
-        });
-    }
-});
+async function getAllData(parameters = {}){
+            let sql = `
+                SELECT id, temperature, humidity, light, moisture, recorded_at
+                FROM iot_sensor_readings
+                ORDER BY recorded_at ASC;
+            `;
+            return await query(sql, parameters);
+}
 
 
+//TODO: come up with more functions
+
+/**
+ * 
+ *  
+ *  show only one of the four data options?
+ *  only show those from the last (insert amount of days) here?
+ *  only show data values above a certain value?
+ *  
+ *  
+ *  
+ */
+
+//async function getAllFromTimeFrame()
 
 
 
@@ -78,4 +83,4 @@ app.get("/api/sensor", async (req, res) => {
 // }
 
 // //export all data
-// export { getAllCourses };
+ export { getAllData };

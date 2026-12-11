@@ -1,5 +1,5 @@
-async function getSensorData(route) {
-    const response = await fetch(route);
+async function getSensorData() {
+    const response = await fetch("/api/sensor");
 
     if (!response.ok) {
         throw new Error("Unable to load sensor data");

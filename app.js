@@ -1,7 +1,7 @@
 import express from "express";
 import 'dotenv/config';
 import { sendSMS } from "./twilio.js";
-
+import { getAllData } from "./model.js";
 
 const app = express();
 const port = Number(process.env.PORT || 3000);
@@ -14,6 +14,22 @@ app.post("/api/sensor", (req, res) => {
         message: "Sensor data received"
     });
 });
+
+app.get("/api/sensor", async (req, res) => {
+    try {
+
+        const results = await getAllData();
+        res.json(results);
+    } catch (error) {
+        console.error(error);
+
+        res.status(500).json({
+            error: "Unable to retrieve sensor data"
+        });
+    }
+});
+
+
 
 
 const TEMPERATURE_LIMIT = 30;
@@ -28,14 +44,10 @@ const HUMIDITY_LIMIT = 30;
 
 //standard alert cooldown (5 min)
 //const ALERT_COOLDOWN = 5 * 60 * 1000;
-
 // alert cooldown value for testing purposes (30 sec)
 const ALERT_COOLDOWN = 30 * 1000;
-
 let lastAlertTime = 0;
 let alertInProgress = false;
-
-
 
 
 
