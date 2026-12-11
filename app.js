@@ -11,9 +11,19 @@ app.use(express.json());
 
 app.post("/api/sensor", (req, res) => {
     //console.log(req.body);
-    res.json({
-        message: `Sensor data received. Data: ${req.body}`
-    });
+    try {
+        res.json({
+            message: "Sensor data received",
+            data: req.body
+        });
+    }
+    catch (error) {
+        console.error(error);
+        res.status(500).json({
+            error: "Unable to retrieve sensor data"
+        });
+    }
+
 });
 
 app.get("/api/sensor", async (req, res) => {
@@ -21,7 +31,9 @@ app.get("/api/sensor", async (req, res) => {
 
         //const results = await getAllData();
         // res.json(results);
-        res.json(req.body);
+        res.json({
+            data: req.body
+        });
     } catch (error) {
         console.error(error);
 
