@@ -139,7 +139,7 @@ app.post("/sensor-data", async (req, res) => {
 
 //Starts the server
 app.listen(3000, () => {
-    console.log("Server running on port 3000");
+    console.log("Server running on port 3000 (sent from app.js)");
 });
 
 
