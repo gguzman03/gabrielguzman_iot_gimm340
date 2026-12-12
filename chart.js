@@ -1,8 +1,4 @@
 import { getSensorData } from "./model.js";
-// SELECT id, temperature, humidity, recorded_at
-//             FROM iot_sensor_readings
-
-
 
 let sensorChart;
 

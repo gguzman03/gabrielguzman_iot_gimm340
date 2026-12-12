@@ -1,7 +1,7 @@
 import { query } from './connection.js';
 
 
-async function getSensorData(){
+async function getSensorData() {
 
     const response = await fetch("https://gabrielguzman-iot-gimm340.onrender.com/api/sensor");
     if (!response.ok) {
@@ -13,13 +13,30 @@ async function getSensorData(){
 
 
 
-async function getAllData(parameters = {}){
-            let sql = `
+async function getAllData(parameters = {}) {
+    let sql = `
                 SELECT id, temperature, humidity, light, moisture, recorded_at
                 FROM iot_sensor_readings
                 ORDER BY recorded_at ASC;
             `;
-            return await query(sql, parameters);
+    return await query(sql, parameters);
+}
+
+
+async function insertData(parameters = { body }) {
+
+    let temperature = body.temperature;
+    let humidity = body.humidity;
+    let light = body.lightLevel;
+    let moisture = body.moisture;
+
+    let sql = `
+                INSERT INTO iot_sensor_readings
+                (temperature, humidity, moisture, light)
+                VALUES (${temperature},${humidity},${moisture},${light})
+            `;
+    return await query(sql, parameters);
+
 }
 
 
@@ -96,4 +113,4 @@ async function getAllData(parameters = {}){
 // }
 
 
- export { getSensorData, getAllData };
+export { getSensorData, getAllData, insertData };

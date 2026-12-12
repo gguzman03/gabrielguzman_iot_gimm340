@@ -1,7 +1,7 @@
 import express from "express";
 import 'dotenv/config';
 import { sendSMS } from "./twilio.js";
-import { getAllData } from "./model.js";
+import { getAllData, insertData } from "./model.js";
 
 const app = express();
 const port = Number(process.env.PORT || 3000);
@@ -12,10 +12,18 @@ app.use(express.json());
 
 let content;
 
-app.post("/api/sensor", (req, res) => {
+app.post("/api/sensor", async (req, res) => {
     console.log(req.body);
     content = req.body;
     try {
+
+
+        //add data to database once its read and put on the API
+
+
+        const results = await insertData(content);
+
+
         res.json({
             message: "Sensor data received",
             data: req.body
@@ -30,13 +38,15 @@ app.post("/api/sensor", (req, res) => {
 
 });
 
+
 app.get("/api/sensor", async (req, res) => {
     try {
 
         //const results = await getAllData();
         // res.json(results);
+
         res.json({
-            content
+            data: content.body
         });
     } catch (error) {
         console.error(error);
