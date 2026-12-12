@@ -23,19 +23,19 @@ async function getAllData(parameters = {}) {
 }
 
 
-async function insertData(parameters = { body }) {
+async function insertData(content) {
 
-    let temperature = body.temperature;
-    let humidity = body.humidity;
-    let light = body.lightLevel;
-    let moisture = body.moisture;
+    let temperature = content.temperature;
+    let humidity = content.humidity;
+    let light = content.light;
+    let moisture = content.moisture;
 
     let sql = `
                 INSERT INTO iot_sensor_readings
                 (temperature, humidity, moisture, light)
                 VALUES (${temperature},${humidity},${moisture},${light})
             `;
-    return await query(sql, parameters);
+    return await query(sql);
 
 }
 
