@@ -46,7 +46,7 @@ app.get("/api/sensor", async (req, res) => {
         // res.json(results);
 
         res.json({
-            data: content.body
+            data: content
         });
     } catch (error) {
         console.error(error);
