@@ -2,6 +2,7 @@ import express from "express";
 import 'dotenv/config';
 import { sendSMS } from "./twilio.js";
 import { getAllData, insertData } from "./public/model.js";
+import path from "path";
 
 const app = express();
 const port = Number(process.env.PORT || 3000);
