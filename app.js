@@ -50,6 +50,9 @@ app.get("/api/sensor", async (req, res) => {
 
 
 
+
+
+
 const TEMPERATURE_LIMIT = 30;
 
 

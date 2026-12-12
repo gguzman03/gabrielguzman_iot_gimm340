@@ -1,6 +1,18 @@
 import { query } from './connection.js';
 
 
+async function getSensorData(){
+
+    const response = await fetch("https://gabrielguzman-iot-gimm340.onrender.com/api/sensor");
+    if (!response.ok) {
+        throw new Error("Unable to load sensor data (sent by model.js)");
+    }
+    return await response.json();
+
+}
+
+
+
 async function getAllData(parameters = {}){
             let sql = `
                 SELECT id, temperature, humidity, light, moisture, recorded_at
@@ -83,5 +95,5 @@ async function getAllData(parameters = {}){
 //     return await query(selectSql, queryParameters);
 // }
 
-// //export all data
- export { getAllData };
+
+ export { getSensorData, getAllData };

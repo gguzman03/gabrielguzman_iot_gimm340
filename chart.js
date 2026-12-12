@@ -1,13 +1,4 @@
-async function getSensorData() {
-    const response = await fetch("/api/sensor");
-
-    if (!response.ok) {
-        throw new Error("Unable to load sensor data");
-    }
-
-    return await response.json();
-}
-
+import { getSensorData } from "./model.js";
 // SELECT id, temperature, humidity, recorded_at
 //             FROM iot_sensor_readings
 
@@ -47,6 +38,33 @@ async function createChart() {
                 datasets: [{
                     label: "Temperature",
                     data: temperatures,
+                    borderColor: "blue"
+                }]
+            },
+            type: "line",
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: "Humidity",
+                    data: humidity,
+                    borderColor: "blue"
+                }]
+            },
+            type: "line",
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: "Light",
+                    data: lightLevel,
+                    borderColor: "blue"
+                }]
+            },
+            type: "line",
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: "Soil Moisture",
+                    data: moistureLevel,
                     borderColor: "blue"
                 }]
             },
