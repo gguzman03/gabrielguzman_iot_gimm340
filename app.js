@@ -16,14 +16,6 @@ app.post("/api/sensor", async (req, res) => {
     console.log(req.body);
     content = req.body;
     try {
-
-
-        //add data to database once its read and put on the API
-
-
-        const results = await insertData(content);
-
-
         res.json({
             message: "Sensor data received",
             data: req.body
@@ -44,7 +36,6 @@ app.get("/api/sensor", async (req, res) => {
 
         //const results = await getAllData();
         // res.json(results);
-
         res.json({
             data: content
         });
@@ -54,6 +45,20 @@ app.get("/api/sensor", async (req, res) => {
         res.status(500).json({
             error: "Unable to retrieve sensor data"
         });
+    }
+    try{
+        //add data to database once its read and put on the API
+        const results = await insertData(content);
+
+        res.json({
+            message: "data successfully added"
+        });
+    }
+    catch(error){
+        res.status(500).json({
+            error: "Unable to insert sensor data into database"
+        });
+
     }
 });
 
