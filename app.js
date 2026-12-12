@@ -1,13 +1,17 @@
 import express from "express";
 import 'dotenv/config';
 import { sendSMS } from "./twilio.js";
-import { getAllData, insertData } from "./model.js";
+import { getAllData, insertData } from "./public/model.js";
 
 const app = express();
 const port = Number(process.env.PORT || 3000);
 
 
 app.use(express.json());
+
+app.use(express.static(
+    path.join(__dirname, "public")
+));
 
 
 let content;
@@ -34,10 +38,11 @@ app.post("/api/sensor", async (req, res) => {
 app.get("/api/sensor", async (req, res) => {
     try {
 
-        //const results = await getAllData();
+        const results = await getAllData();
         // res.json(results);
         res.json({
-            data: content
+            message: "data received",
+            data: results
         });
     } catch (error) {
         console.error(error);
@@ -46,7 +51,7 @@ app.get("/api/sensor", async (req, res) => {
             error: "Unable to retrieve sensor data"
         });
     }
-    try{
+    try {
         //add data to database once its read and put on the API
         const results = await insertData(content);
 
@@ -54,7 +59,7 @@ app.get("/api/sensor", async (req, res) => {
             message: "data successfully added"
         });
     }
-    catch(error){
+    catch (error) {
         res.status(500).json({
             error: "Unable to insert sensor data into database"
         });
