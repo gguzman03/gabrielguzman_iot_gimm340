@@ -42,14 +42,14 @@ app.get("/api/sensor", async (req, res) => {
         const results = await getAllData();
         // res.json(results);
         res.json({
-            message: "data received",
+            message: "Data received",
             data: results
         });
     } catch (error) {
         console.error(error);
 
         res.status(500).json({
-            error: "Unable to retrieve sensor data"
+            error: "Unable to get sensor data"
         });
     }
     try {
@@ -57,7 +57,7 @@ app.get("/api/sensor", async (req, res) => {
         const results = await insertData(content);
 
         res.json({
-            message: "data successfully added"
+            message: "Data successfully added"
         });
     }
     catch (error) {
