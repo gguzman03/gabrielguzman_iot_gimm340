@@ -1,9 +1,11 @@
-import { getSensorData } from "./public/model.js";
+import { getSensorData } from "./model.js";
 
 let sensorChart;
 
 async function createChart() {
     const readings = await getSensorData();
+
+    console.log(readings);
 
     const labels = readings.map(
         row => new Date(row.recorded_at).toLocaleString()
@@ -13,17 +15,17 @@ async function createChart() {
         row => row.temperature
     );
 
-    const humidity = readings.map(
-        row => row.humidity
-    );
+    // const humidity = readings.map(
+    //     row => row.humidity
+    // );
 
-    const lightLevel = readings.map(
-        row => row.light
-    );
+    // const lightLevel = readings.map(
+    //     row => row.light
+    // );
 
-    const moistureLevel = readings.map(
-        row => row.moisture
-    );
+    // const moistureLevel = readings.map(
+    //     row => row.moisture
+    // );
 
     sensorChart = new Chart(
         document.getElementById("sensorChart"),
@@ -34,34 +36,7 @@ async function createChart() {
                 datasets: [{
                     label: "Temperature",
                     data: temperatures,
-                    borderColor: "blue"
-                }]
-            },
-            type: "line",
-            data: {
-                labels: labels,
-                datasets: [{
-                    label: "Humidity",
-                    data: humidity,
-                    borderColor: "blue"
-                }]
-            },
-            type: "line",
-            data: {
-                labels: labels,
-                datasets: [{
-                    label: "Light",
-                    data: lightLevel,
-                    borderColor: "blue"
-                }]
-            },
-            type: "line",
-            data: {
-                labels: labels,
-                datasets: [{
-                    label: "Soil Moisture",
-                    data: moistureLevel,
-                    borderColor: "blue"
+                    borderColor: "red"
                 }]
             },
             options: {
