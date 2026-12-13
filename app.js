@@ -2,13 +2,22 @@ import express from "express";
 import 'dotenv/config';
 import { sendSMS } from "./twilio.js";
 import { getAllData, insertData } from "./public/model.js";
+import path from "path";
 
 const app = express();
 const port = Number(process.env.PORT || 3000);
 
 
-app.use(express.json());
-//app.use(express.static("public"));
+//app.use(express.json());
+app.use(cors());
+app.use(express.static(__dirname+"/public"));
+
+app.get('/', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
+
+
+
 
 let content;
 
