@@ -3,9 +3,14 @@ import 'dotenv/config';
 import { sendSMS } from "./twilio.js";
 import { getAllData, insertData } from "./public/model.js";
 import path from "path";
+import { fileURLToPath } from "url";
 
 const app = express();
 const port = Number(process.env.PORT || 3000);
+
+//equivalent to the __dirname method to fix "Cannot GET /", except for the "module" scope
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 
 //app.use(express.json());
