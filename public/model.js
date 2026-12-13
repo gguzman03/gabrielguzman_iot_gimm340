@@ -13,7 +13,7 @@ async function getSensorData() {
 
 
 
-async function getAllData(parameters = {}) {
+async function getAllData(parameters = []) {
     let sql = `
                 SELECT id, temperature, humidity, light, moisture, recorded_at
                 FROM iot_sensor_readings
