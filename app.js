@@ -31,7 +31,7 @@ app.post("/api/sensor", async (req, res) => {
     catch (error) {
         console.error(error);
         res.status(500).json({
-            error: "Unable to retrieve sensor data"
+            error: "Unable to insert sensor data"
         });
     }
 
@@ -59,7 +59,7 @@ app.get("/api/sensor", async (req, res) => {
     } catch (error) {
         console.error(error);
         res.status(500).json({
-            error: "Unable to insert sensor data"
+            error: "Unable to retrieve sensor data"
         });
     }
 
