@@ -21,6 +21,8 @@ app.post("/api/sensor", async (req, res) => {
     console.log(req.body);
     content = req.body;
     try {
+        //add data to database once its read and put on the API
+        const results = await insertData(content);
         res.json({
             message: "Sensor data received",
             data: req.body
@@ -39,20 +41,20 @@ app.post("/api/sensor", async (req, res) => {
 app.get("/api/sensor", async (req, res) => {
     try {
 
-        const allData = await getAllData();
-        
+       
+
         // res.json(results);
         // res.json({
         //     message: "Data received",
         //     data: results
         // });
 
-        //add data to database once its read and put on the API
-        const results = await insertData(content);
+
+        const allData = await getAllData();
 
         res.json({
             message: "Data successfully added",
-            data: results
+            data: allData
         });
     } catch (error) {
         console.error(error);
