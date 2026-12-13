@@ -68,7 +68,8 @@ app.get("/api/sensor", async (req, res) => {
     } catch (error) {
         console.error(error);
         res.status(500).json({
-            error: "Unable to retrieve sensor data"
+            error: "Unable to retrieve sensor data",
+            details: error.message
         });
     }
 
