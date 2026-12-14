@@ -1,4 +1,4 @@
-import { getSensorData } from "../model.js";
+import { getSensorData } from "./model.js";
 
 let sensorChart;
 
