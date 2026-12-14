@@ -64,4 +64,4 @@ async function getAverageValues(parameters = []) {
 
 }
 
-export { getSensorData, getAllData, insertData, getAverageValues };
+export {getAllData, insertData, getAverageValues };
