@@ -1,7 +1,7 @@
 import express from "express";
 import 'dotenv/config';
 import { sendSMS } from "./twilio.js";
-import { getAllData, insertData } from "./public/model.js";
+import { getAllData, insertData, getAverageValues } from "./public/model.js";
 import path from "path";
 import { fileURLToPath } from "url";
 
@@ -20,8 +20,6 @@ app.use(express.static(__dirname+"/public"));
 app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
-
-
 
 
 let content;
@@ -49,12 +47,6 @@ app.post("/api/sensor", async (req, res) => {
 
 app.get("/api/sensor", async (req, res) => {
     try {
-
-        // res.json(results);
-        // res.json({
-        //     message: "Data received",
-        //     data: results
-        // });
         const allData = await getAllData();
 
         res.json({
@@ -71,9 +63,25 @@ app.get("/api/sensor", async (req, res) => {
 
 });
 
+app.get("/api/sensor/averages", async(req, res) => {
 
+    try{
+        const avgData = await getAverageValues();
 
+        res.json({
+            message: "Data averages successfully retrieved",
+            data: avgData
+        });
+    }
+    catch (error){
+        console.error(error);
+        res.status(500).json({
+            error: "Unable to retrieve sensor data averages",
+            details: error.message
+        });
+    }
 
+});
 
 
 
