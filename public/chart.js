@@ -55,11 +55,13 @@ async function updateChart() {
 
     const readings = await getSensorData("https://gabrielguzman-iot-gimm340.onrender.com/api/sensor");
 
-    sensorChart.data.labels = readings.map(
+    const rawData = readings.data;
+
+    sensorChart.data.labels = rawData.map(
         row => new Date(row.recorded_at).toLocaleString()
     );
 
-    sensorChart.data.datasets[0].data = readings.map(
+    sensorChart.data.datasets[0].data = rawData.map(
         row => row[dataType]
     );
 
@@ -75,11 +77,13 @@ async function createAvgBarChart() {
 
     const readings = await getSensorData("https://gabrielguzman-iot-gimm340.onrender.com/api/sensor/averages");
 
-    sensorChart.data.labels = readings.map(
+    const rawData = readings.data;
+
+    sensorChart.data.labels = rawData.map(
         row => new Date(row.recorded_at).toLocaleString()
     );
 
-    sensorChart.data.datasets[0].data = readings.map(
+    sensorChart.data.datasets[0].data = rawData.map(
         row => row[dataType]
     );
 
