@@ -70,50 +70,50 @@ async function updateChart() {
     sensorChart.update();
 }
 
-async function createAvgBarChart() {
+// async function createAvgBarChart() {
 
-    const dataType =
-        document.getElementById("dataType").value;
+//     const dataType =
+//         document.getElementById("dataType").value;
 
-    const readings = await getSensorData("https://gabrielguzman-iot-gimm340.onrender.com/api/sensor/averages");
+//     const readings = await getSensorData("https://gabrielguzman-iot-gimm340.onrender.com/api/sensor/averages");
 
-    const rawData = readings.data;
+//     const rawData = readings.data;
 
-    sensorChart.data.labels = rawData.map(
-        row => new Date(row.recorded_at).toLocaleString()
-    );
+//     sensorChart.data.labels = rawData.map(
+//         row => new Date(row.recorded_at).toLocaleString()
+//     );
 
-    sensorChart.data.datasets[0].data = rawData.map(
-        row => row[dataType]
-    );
+//     sensorChart.data.datasets[0].data = rawData.map(
+//         row => row[dataType]
+//     );
 
-    sensorChart.data.datasets[0].label = dataType;
+//     sensorChart.data.datasets[0].label = dataType;
 
-    barChart = new Chart(
-        document.getElementById("barChart"),
-        {
-            type: "bar",
-            data: {
-                labels: ['Average Temperature', 'Average Humidity', 'Average Light Level', 'Average Soil Moisture'],
-                datasets: [{
-                    label: "Average",
-                    data: [
-                        readings[0].avg_temperature,
-                        readings[0].avg_humidity,
-                        readings[0].avg_light,
-                        readings[0].avg_moisture
-                    ],
-                    borderColor: "blue"
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false
-            }
-        }
-    );
+//     barChart = new Chart(
+//         document.getElementById("barChart"),
+//         {
+//             type: "bar",
+//             data: {
+//                 labels: ['Average Temperature', 'Average Humidity', 'Average Light Level', 'Average Soil Moisture'],
+//                 datasets: [{
+//                     label: "Average",
+//                     data: [
+//                         readings[0].avg_temperature,
+//                         readings[0].avg_humidity,
+//                         readings[0].avg_light,
+//                         readings[0].avg_moisture
+//                     ],
+//                     borderColor: "blue"
+//                 }]
+//             },
+//             options: {
+//                 responsive: true,
+//                 maintainAspectRatio: false
+//             }
+//         }
+//     );
 
-}
+// }
 
 
 document.getElementById("dataType")
@@ -122,4 +122,4 @@ document.getElementById("dataType")
     });
 
 createChart().catch(console.error);
-createAvgBarChart().catch(console.error);
+//createAvgBarChart().catch(console.error);
