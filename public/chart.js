@@ -15,7 +15,9 @@ async function getSensorData(route) {
 async function createChart() {
     const readings = await getSensorData("https://gabrielguzman-iot-gimm340.onrender.com/api/sensor");
 
+    console.log("The readings are: ");
     console.log(readings);
+
 
     const labels = readings.map(
         row => new Date(row.recorded_at).toLocaleString()
