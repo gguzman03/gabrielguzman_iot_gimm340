@@ -1,6 +1,16 @@
-import { getSensorData } from "./model.js";
+//import { getSensorData } from "./model.js";
 
 let sensorChart;
+
+async function getSensorData(route) {
+
+    const response = await fetch(route);
+    if (!response.ok) {
+        throw new Error("Unable to load sensor data");
+    }
+    return await response.json();
+
+}
 
 async function createChart() {
     const readings = await getSensorData("https://gabrielguzman-iot-gimm340.onrender.com/api/sensor");

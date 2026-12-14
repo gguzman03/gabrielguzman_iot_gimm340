@@ -1,18 +1,5 @@
 import { query } from "./connection.js";
 
-
-async function getSensorData(route) {
-
-    const response = await fetch(route);
-    if (!response.ok) {
-        throw new Error("Unable to load sensor data (sent by model.js)");
-    }
-    return await response.json();
-
-}
-
-
-
 async function getAllData(parameters = []) {
     let sql = `
                 SELECT id, temperature, humidity, light, moisture, recorded_at
