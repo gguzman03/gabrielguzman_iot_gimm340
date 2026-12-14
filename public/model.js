@@ -1,4 +1,4 @@
-import { query } from './connection.js';
+ import { query } from "../connection.js";
 
 
 async function getSensorData(route) {
@@ -66,7 +66,7 @@ async function insertData(content) {
 
 // }
 
-async function getAverageValues(parameters = []) {
+async function getAverageValues(parameters = []){
     let sql = `SELECT AVG(temperature) AS avg_temperature,
     AVG(humidity) AS avg_humidity, AVG(light) AS avg_light, AVG(moisture) AS avg_moisture
     FROM iot_sensor_readings;
