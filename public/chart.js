@@ -1,6 +1,7 @@
 //import { getSensorData } from "./model.js";
 
 let sensorChart;
+let barChart;
 
 async function getSensorData(route) {
 
