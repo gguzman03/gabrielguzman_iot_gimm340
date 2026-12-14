@@ -127,4 +127,4 @@ document.getElementById("dataType")
     });
 
 createChart().catch(console.error);
-//createAvgBarChart().catch(console.error);
+createAvgBarChart().catch(console.error);
