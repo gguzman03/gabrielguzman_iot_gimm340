@@ -16,6 +16,7 @@ body {
     background-color: white;
     border: 1px solid #ddd;
     border-radius: 8px;
+    height: 350px
 }
 
 .chart-wrapper {
