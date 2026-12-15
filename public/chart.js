@@ -49,7 +49,7 @@ async function createChart() {
                 maintainAspectRatio: false,
                 layout: {
                     padding: {
-                        bottom: 25
+                        bottom: 40
                     }
                 },
                 scales: {
@@ -110,7 +110,14 @@ async function createAvgTempBarChart() {
             },
             options: {
                 responsive: true,
-                maintainAspectRatio: false
+                maintainAspectRatio: false,
+                y: {
+                    title: {
+                        display: true,
+                        text: "Temperature (C)"
+                    }
+
+                }
             }
         }
     );
@@ -141,7 +148,14 @@ async function createAvgHumidityBarChart() {
             },
             options: {
                 responsive: true,
-                maintainAspectRatio: false
+                maintainAspectRatio: false,
+                y: {
+                    title: {
+                        display: true,
+                        text: "Humidity (%)"
+                    }
+
+                }
             }
         }
     );
@@ -172,7 +186,11 @@ async function createAvgLightBarChart() {
             },
             options: {
                 responsive: true,
-                maintainAspectRatio: false
+                maintainAspectRatio: false,
+                title: {
+                    display: true,
+                    text: "Light Level"
+                }
             }
         }
     );
@@ -203,7 +221,11 @@ async function createAvgMoistureBarChart() {
             },
             options: {
                 responsive: true,
-                maintainAspectRatio: false
+                maintainAspectRatio: false,
+                title: {
+                    display: true,
+                    text: "Soil Moisture Level"
+                }
             }
         }
     );
