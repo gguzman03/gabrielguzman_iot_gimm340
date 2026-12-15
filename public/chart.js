@@ -40,7 +40,8 @@ async function createChart() {
                 datasets: [{
                     label: "Temperature",
                     data: temperatures,
-                    borderColor: "red"
+                    borderColor: "red",
+                    backgroundColor:"red"
                 }]
             },
             options: {
@@ -198,12 +199,11 @@ async function createAvgMoistureBarChart() {
 
 
 
-
 async function fetchAverages() {
 
 
     //associates each bar chart with its respective DB value
-    //placed in fetchAverages so that the charts are guaranteed to not be undefined
+    //placed in fetchAverages() so that the charts are guaranteed to not be undefined
     let barCharts = [
         {
             chart: tempBarChart,
