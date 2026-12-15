@@ -14,7 +14,6 @@ async function getSensorData(route) {
 async function createChart() {
     const readings = await getSensorData("https://gabrielguzman-iot-gimm340.onrender.com/api/sensor");
 
-    //console.log("The readings are: ");
     console.log(readings);
 
     const rawData = readings.data;
@@ -74,6 +73,10 @@ async function createAvgBarChart() {
     const readings = await getSensorData("https://gabrielguzman-iot-gimm340.onrender.com/api/sensor/averages");
 
     const rawData = readings.data;
+
+    // const dataType =
+    //     document.getElementById("barDataType").value;
+
 
     barChart = new Chart(
         document.getElementById("barChart"),
