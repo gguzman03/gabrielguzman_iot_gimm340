@@ -99,7 +99,6 @@ async function createAvgTempBarChart() {
             data: {
                 labels: ['Average Temperature (C)'],
                 datasets: [{
-                    label: "Average Temp",
                     data: [
                         rawData[0].avg_temperature,
                     ],
@@ -111,12 +110,14 @@ async function createAvgTempBarChart() {
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
-                y: {
-                    title: {
-                        display: true,
-                        text: "Temperature (C)"
-                    }
+                scales: {
+                    y: {
+                        title: {
+                            display: true,
+                            text: "Temperature (C)"
+                        }
 
+                    }
                 }
             }
         }
@@ -135,26 +136,26 @@ async function createAvgHumidityBarChart() {
         {
             type: "bar",
             data: {
-                labels: ['Average Humidity(%)'],
                 datasets: [{
-                    label: "Average Humidity",
                     data: [
                         rawData[0].avg_humidity,
                     ],
-                    backgroundColor: "#02d5facb",
-                    borderColor: "steelblue"
+                    backgroundColor: "steelblue",
+                    borderColor: "#004ebb"
                 }
                 ]
             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
-                y: {
-                    title: {
-                        display: true,
-                        text: "Humidity (%)"
-                    }
+                scales: {
+                    y: {
+                        title: {
+                            display: true,
+                            text: "Humidity (%)"
+                        }
 
+                    }
                 }
             }
         }
@@ -173,7 +174,7 @@ async function createAvgLightBarChart() {
         {
             type: "bar",
             data: {
-                labels: ['Average Light Level'],
+
                 datasets: [{
                     label: "Average Light Level",
                     data: [
@@ -187,9 +188,13 @@ async function createAvgLightBarChart() {
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
-                title: {
-                    display: true,
-                    text: "Light Level"
+                scales: {
+                    y: {
+                        title: {
+                            display: true,
+                            text: "Light Level"
+                        }
+                    }
                 }
             }
         }
@@ -208,7 +213,7 @@ async function createAvgMoistureBarChart() {
         {
             type: "bar",
             data: {
-                labels: ['Average Soil Moisture'],
+
                 datasets: [{
                     label: "Average Soil Moisture",
                     data: [
@@ -222,9 +227,13 @@ async function createAvgMoistureBarChart() {
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
-                title: {
-                    display: true,
-                    text: "Soil Moisture Level"
+                scales: {
+                    y: {
+                        title: {
+                            display: true,
+                            text: "Soil Moisture Level"
+                        }
+                    }
                 }
             }
         }
