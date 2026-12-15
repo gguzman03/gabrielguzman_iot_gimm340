@@ -5,9 +5,8 @@ body {
 }
 
 
-h1{
-    font-family:Georgia, 'Times New Roman', Times, serif
-
+h1 {
+    font-family: Georgia, 'Times New Roman', Times, serif
 }
 
 .dashboard {
@@ -18,7 +17,7 @@ h1{
 
 .chart-container {
     min-width: 0;
-    padding: 20px;
+    padding: 10px;
     background-color: white;
     border: 1px solid #ddd;
     border-radius: 8px;
