@@ -41,12 +41,20 @@ async function createChart() {
                     label: "Temperature",
                     data: temperatures,
                     borderColor: "red",
-                    backgroundColor:"red"
+                    backgroundColor: "red"
                 }]
             },
             options: {
                 responsive: true,
-                maintainAspectRatio: false
+                maintainAspectRatio: false,
+                scales: {
+                    x: {
+                        ticks: {
+                            autoSkip: true,
+                            maxTicksLimit: 8
+                        }
+                    }
+                }
             }
         }
     );
@@ -229,9 +237,9 @@ async function fetchAverages() {
     const rawData = readings.data;
 
     for (let object of barCharts) {
-            let currentChart = object.chart;
-            currentChart.data.datasets[0].data = [rawData[0][object.property]];
-            currentChart.update();
+        let currentChart = object.chart;
+        currentChart.data.datasets[0].data = [rawData[0][object.property]];
+        currentChart.update();
     }
 }
 
