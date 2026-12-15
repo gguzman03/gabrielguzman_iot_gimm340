@@ -88,7 +88,7 @@ async function createAvgBarChart() {
 
     // sensorChart.data.datasets[0].label = dataType;
 
-    console.log("avg temp: " + rawData.avg_temperature+"\n");
+    console.log("avg temperature: " + rawData.avg_temperature+"\n");
     console.log("avg humidity: " + rawData.avg_humidity + "\n");
     console.log("avg light: " + rawData.avg_light+"\n");
     console.log("avg moisture: " + rawData.avg_moisture + "\n");
