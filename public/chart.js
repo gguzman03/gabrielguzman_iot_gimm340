@@ -145,8 +145,8 @@ async function createAvgHumidityBarChart() {
                     data: [
                         rawData[0].avg_humidity,
                     ],
-                    backgroundColor: "#02d5facb",
-                    borderColor: "steelblue"
+                    backgroundColor: "steelblue",
+                    borderColor: "#02d5facb"
                 }
                 ]
             },
