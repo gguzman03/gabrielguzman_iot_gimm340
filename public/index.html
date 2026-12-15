@@ -8,6 +8,7 @@
 
     <title>Landscape Manager</title>
 
+
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -36,19 +37,36 @@
 
         <div class="chart-container">
             <h2>Average Data</h2>
+
+
+            <button id="refresh_avg"> Refresh Averages </button>
+
             <div class="chart-wrapper">
-                <button id="refresh_avg"> Refresh Averages </button>
+                <canvas id="tempBarChart"></canvas>
+            </div>
 
-                <div class="chart-wrapper">
-                    <canvas id="tempBarChart"></canvas>
-                    <canvas id="humidityBarChart"></canvas>
-                    <canvas id="lightBarChart"></canvas>
-                    <canvas id="moistureBarChart"></canvas>
-                </div>
-
+            <div class="chart-wrapper">
+                <canvas id="humidityBarChart"></canvas>
 
             </div>
+            <div class="chart-wrapper">
+                <canvas id="lightBarChart"></canvas>
+
+            </div>
+            <div class="chart-wrapper">
+                <canvas id="moistureBarChart"></canvas>
+
+            </div>
+
+
+
+
+
         </div>
+
+
+
+    </div>
 
     </div>
 
