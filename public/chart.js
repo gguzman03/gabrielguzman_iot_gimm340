@@ -51,14 +51,6 @@ async function createChart() {
                     padding: {
                         bottom: 40
                     }
-                },
-                scales: {
-                    x: {
-                        ticks: {
-                            autoSkip: true,
-                            maxTicksLimit: 8
-                        }
-                    }
                 }
             }
         }
