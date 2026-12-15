@@ -73,16 +73,7 @@ async function createAvgBarChart() {
 
     const readings = await getSensorData("https://gabrielguzman-iot-gimm340.onrender.com/api/sensor/averages");
 
-    console.log("readings: " + readings);
-
     const rawData = readings.data;
-
-    console.log("raw data: " + rawData);
-
-    console.log("avg temperature: " + rawData.avg_temperature+"\n");
-    console.log("avg humidity: " + rawData.avg_humidity + "\n");
-    console.log("avg light: " + rawData.avg_light+"\n");
-    console.log("avg moisture: " + rawData.avg_moisture + "\n");
 
     barChart = new Chart(
         document.getElementById("barChart"),
@@ -93,10 +84,10 @@ async function createAvgBarChart() {
                 datasets: [{
                     label: "Average",
                     data: [
-                        rawData.avg_temperature,
-                        rawData.avg_humidity,
-                        rawData.avg_light,
-                        rawData.avg_moisture
+                        rawData[0].avg_temperature,
+                        rawData[0].avg_humidity,
+                        rawData[0].avg_light,
+                        rawData[0].avg_moisture
                     ],
                     borderColor: "blue",
                     scales: {

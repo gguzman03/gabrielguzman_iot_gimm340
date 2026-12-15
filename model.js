@@ -17,6 +17,8 @@ async function insertData(content) {
     let light = content.light;
     let moisture = content.moisture;
 
+    //TODO: use '?'
+
     let sql = `
                 INSERT INTO iot_sensor_readings
                 (temperature, humidity, moisture, light)
