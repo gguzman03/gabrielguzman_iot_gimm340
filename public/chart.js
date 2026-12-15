@@ -47,6 +47,11 @@ async function createChart() {
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
+                layout: {
+                    padding: {
+                        bottom: 15
+                    }
+                },
                 scales: {
                     x: {
                         ticks: {
