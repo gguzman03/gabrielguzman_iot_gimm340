@@ -196,33 +196,36 @@ async function createAvgMoistureBarChart() {
 
 }
 
-//associates each bar chart with its respective DB value
-let barCharts = [
-    {
-        chart: tempBarChart,
-        property: "avg_temperature"
-    },
-    {
-        chart: soilMoistureBarChart,
-        property: "avg_moisture"
-    },
-    {
 
-        chart: lightBarChart,
-        property: "avg_light"
-    },
-    {
-
-        chart: humidityBarChart,
-        property: "avg_humidity"
-    }
-];
 
 
 async function fetchAverages() {
 
-    const readings = await getSensorData("https://gabrielguzman-iot-gimm340.onrender.com/api/sensor/averages");
 
+    //associates each bar chart with its respective DB value
+    //placed in fetchAverages so that the charts are guaranteed to not be undefined
+    let barCharts = [
+        {
+            chart: tempBarChart,
+            property: "avg_temperature"
+        },
+        {
+            chart: soilMoistureBarChart,
+            property: "avg_moisture"
+        },
+        {
+
+            chart: lightBarChart,
+            property: "avg_light"
+        },
+        {
+
+            chart: humidityBarChart,
+            property: "avg_humidity"
+        }
+    ];
+
+    const readings = await getSensorData("https://gabrielguzman-iot-gimm340.onrender.com/api/sensor/averages");
     const rawData = readings.data;
 
     for (let object of barCharts) {
