@@ -1,5 +1,9 @@
 let sensorChart;
-let barChart;
+let tempBarChart;
+let soilMoistureBarChart;
+let lightBarChart;
+let humidityBarChart;
+
 
 async function getSensorData(route) {
 
@@ -74,11 +78,7 @@ async function createAvgTempBarChart() {
 
     const rawData = readings.data;
 
-    // const dataType =
-    //     document.getElementById("barDataType").value;
-
-
-    barChart = new Chart(
+    tempBarChart = new Chart(
         document.getElementById("tempBarChart"),
         {
             type: "bar",
@@ -109,7 +109,7 @@ async function createAvgHumidityBarChart() {
     const rawData = readings.data;
 
 
-    barChart = new Chart(
+    humidityBarChart = new Chart(
         document.getElementById("humidityBarChart"),
         {
             type: "bar",
@@ -140,7 +140,7 @@ async function createAvgLightBarChart() {
 
     const rawData = readings.data;
 
-    barChart = new Chart(
+    lightBarChart = new Chart(
         document.getElementById("lightBarChart"),
         {
             type: "bar",
@@ -171,7 +171,7 @@ async function createAvgMoistureBarChart() {
 
     const rawData = readings.data;
 
-    barChart = new Chart(
+    soilMoistureBarChart = new Chart(
         document.getElementById("moistureBarChart"),
         {
             type: "bar",
@@ -196,6 +196,51 @@ async function createAvgMoistureBarChart() {
 
 }
 
+//associates each bar chart with its respective DB value
+let barCharts = [
+    {
+        chart: tempBarChart,
+        property: "avg_temperature"
+    },
+    {
+        chart: soilMoistureBarChart,
+        property: "avg_moisture"
+    },
+    {
+
+        chart: lightBarChart,
+        property: "avg_light"
+    },
+    {
+
+        chart: humidityBarChart,
+        property: "avg_humidity"
+    }
+];
+
+
+async function fetchAverages() {
+
+    const readings = await getSensorData("https://gabrielguzman-iot-gimm340.onrender.com/api/sensor/averages");
+
+    const rawData = readings.data;
+
+    for (let object of barCharts) {
+
+            let currentChart = object.chart;
+            currentChart.data.datasets.data[0] = rawData[0][object.property];
+            currentChart.update();
+    }
+}
+
+
+
+
+createChart().catch(console.error);
+createAvgTempBarChart().catch(console.error);
+createAvgHumidityBarChart().catch(console.error);
+createAvgLightBarChart().catch(console.error);
+createAvgMoistureBarChart().catch(console.error);
 
 document.getElementById("dataType")
     .addEventListener("change", () => {
@@ -204,11 +249,5 @@ document.getElementById("dataType")
 
 document.getElementById("refresh_avg")
     .addEventListener("click", () => {
-
+        fetchAverages().catch(console.error);
     });
-
-createChart().catch(console.error);
-createAvgTempBarChart().catch(console.error);
-createAvgHumidityBarChart().catch(console.error);
-createAvgLightBarChart().catch(console.error);
-createAvgMoistureBarChart().catch(console.error);
