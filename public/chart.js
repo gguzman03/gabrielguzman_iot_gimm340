@@ -1,5 +1,3 @@
-import { read } from "node:fs";
-
 let sensorChart;
 let barChart;
 
