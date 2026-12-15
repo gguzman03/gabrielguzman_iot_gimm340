@@ -28,11 +28,11 @@ h2 {
     height: 300px;
 }
 
-/* .averages{
+.averages{
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-} */
+    grid-template-columns: auto auto auto auto;
+    gap: 10px;
+}
 
 button,
 select {
