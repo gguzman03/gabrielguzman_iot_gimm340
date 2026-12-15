@@ -49,7 +49,7 @@ async function createChart() {
                 maintainAspectRatio: false,
                 layout: {
                     padding: {
-                        bottom: 15
+                        bottom: 25
                     }
                 },
                 scales: {
