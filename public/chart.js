@@ -228,7 +228,7 @@ async function fetchAverages() {
     for (let object of barCharts) {
 
             let currentChart = object.chart;
-            currentChart.data.datasets.data[0] = rawData[0][object.property];
+            currentChart.data.datasets[0].data = rawData[0][object.property];
             currentChart.update();
     }
 }
