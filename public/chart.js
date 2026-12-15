@@ -83,7 +83,7 @@ async function createAvgBarChart() {
         {
             type: "bar",
             data: {
-                labels: ['Average Temperature', 'Average Humidity', 'Average Light Level', 'Average Soil Moisture'],
+                labels: ['Average Temperature (C)', 'Average Humidity', 'Average Light Level', 'Average Soil Moisture'],
                 datasets: [{
                     label: "Average",
                     data: [
@@ -93,11 +93,6 @@ async function createAvgBarChart() {
                         rawData[0].avg_moisture
                     ],
                     borderColor: "blue",
-                    scales: {
-                        y:{
-                            beginAtZero: true
-                        }
-                    }
                 }]
             },
             options: {
@@ -113,6 +108,11 @@ async function createAvgBarChart() {
 document.getElementById("dataType")
     .addEventListener("change", () => {
         updateChart().catch(console.error);
+    });
+
+document.getElementById("refresh_avg")
+    .addEventListener("click", () => {
+        
     });
 
 createChart().catch(console.error);
