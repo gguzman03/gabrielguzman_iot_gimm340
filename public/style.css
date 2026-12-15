@@ -9,10 +9,6 @@ h2 {
     font-family: Georgia, 'Times New Roman', Times, serif
 }
 
-.dashboard {
-    row-gap: 20px;
-}
-
 .chart-container {
     min-width: 0;
     padding: 10px;
@@ -26,7 +22,7 @@ h2 {
     height: 300px;
 }
 
-.averages{
+.averages {
     display: grid;
     grid-template-columns: auto auto auto auto;
     gap: 10px;
