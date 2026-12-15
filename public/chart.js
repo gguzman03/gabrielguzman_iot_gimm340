@@ -88,12 +88,31 @@ async function createAvgBarChart() {
                     label: "Average",
                     data: [
                         rawData[0].avg_temperature,
+                    ],
+                    borderColor: "red",
+                },
+                {
+                    label: "Average",
+                    data: [
                         rawData[0].avg_humidity,
-                        rawData[0].avg_light,
-                        rawData[0].avg_moisture
                     ],
                     borderColor: "blue",
-                }]
+                },
+                {
+                    label: "Average",
+                    data: [
+                        rawData[0].avg_light,
+                    ],
+                    borderColor: "yellow",
+                },
+                {
+                    label: "Average",
+                    data: [
+                        rawData[0].avg_moisture,
+                    ],
+                    borderColor: "green",
+                }
+                ]
             },
             options: {
                 responsive: true,
@@ -112,7 +131,7 @@ document.getElementById("dataType")
 
 document.getElementById("refresh_avg")
     .addEventListener("click", () => {
-        
+
     });
 
 createChart().catch(console.error);
