@@ -1,3 +1,5 @@
+import { read } from "node:fs";
+
 let sensorChart;
 let barChart;
 
@@ -71,22 +73,13 @@ async function updateChart() {
 
 async function createAvgBarChart() {
 
-    // const dataType =
-    //     document.getElementById("dataType").value;
-
     const readings = await getSensorData("https://gabrielguzman-iot-gimm340.onrender.com/api/sensor/averages");
+
+    console.log("readings: " + readings);
 
     const rawData = readings.data;
 
-    // sensorChart.data.labels = rawData.map(
-    //     row => new Date(row.recorded_at).toLocaleString()
-    // );
-
-    // sensorChart.data.datasets[0].data = rawData.map(
-    //     row => row[dataType]
-    // );
-
-    // sensorChart.data.datasets[0].label = dataType;
+    console.log("raw data: " + rawData);
 
     console.log("avg temperature: " + rawData.avg_temperature+"\n");
     console.log("avg humidity: " + rawData.avg_humidity + "\n");
