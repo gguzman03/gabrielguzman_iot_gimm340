@@ -68,7 +68,7 @@ async function updateChart() {
     sensorChart.update();
 }
 
-async function createAvgBarChart() {
+async function createAvgTempBarChart() {
 
     const readings = await getSensorData("https://gabrielguzman-iot-gimm340.onrender.com/api/sensor/averages");
 
@@ -79,43 +79,112 @@ async function createAvgBarChart() {
 
 
     barChart = new Chart(
-        document.getElementById("barChart"),
+        document.getElementById("tempBarChart"),
         {
             type: "bar",
             data: {
-                labels: ['Average Temperature (C)', 'Average Humidity', 'Average Light Level', 'Average Soil Moisture'],
+                labels: ['Average Temperature (C)'],
                 datasets: [{
                     label: "Average Temp",
                     data: [
                         rawData[0].avg_temperature,
                     ],
-                    backgroundColor: "red",
+                    backgroundColor: "#e50000cb",
                     borderColor: "#720000cb"
                 },
-                {
-                    label: "Average Hum",
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false
+            }
+        }
+    );
+}
+
+async function createAvgHumidityBarChart() {
+
+    const readings = await getSensorData("https://gabrielguzman-iot-gimm340.onrender.com/api/sensor/averages");
+
+    const rawData = readings.data;
+
+
+    barChart = new Chart(
+        document.getElementById("humidityBarChart"),
+        {
+            type: "bar",
+            data: {
+                labels: ['Average Humidity(%)'],
+                datasets: [{
+                    label: "Average Humidity",
                     data: [
                         rawData[0].avg_humidity,
                     ],
-                    backgroundColor: "blue",
-                    borderColor: "#720000cb"
-                },
-                {
-                    label: "Average Light",
+                    backgroundColor: "#02d5facb",
+                    borderColor: "steelblue"
+                }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false
+            }
+        }
+    );
+
+}
+
+async function createAvgLightBarChart() {
+
+    const readings = await getSensorData("https://gabrielguzman-iot-gimm340.onrender.com/api/sensor/averages");
+
+    const rawData = readings.data;
+
+    barChart = new Chart(
+        document.getElementById("lightBarChart"),
+        {
+            type: "bar",
+            data: {
+                labels: ['Average Light Level'],
+                datasets: [{
+                    label: "Average Light Level",
                     data: [
                         rawData[0].avg_light,
                     ],
-                    backgroundColor: "yellow",
-                    borderColor: "#720000cb"
+                    backgroundColor: "#d6ff09",
+                    borderColor: "#d0ff00cb"
                 },
-                {
-                    label: "Average Moisture",
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false
+            }
+        }
+    );
+
+}
+
+async function createAvgMoistureBarChart() {
+
+    const readings = await getSensorData("https://gabrielguzman-iot-gimm340.onrender.com/api/sensor/averages");
+
+    const rawData = readings.data;
+
+    barChart = new Chart(
+        document.getElementById("moistureBarChart"),
+        {
+            type: "bar",
+            data: {
+                labels: ['Average Soil Moisture'],
+                datasets: [{
+                    label: "Average Soil Moisture",
                     data: [
                         rawData[0].avg_moisture,
                     ],
-                    backgroundColor: "green",
-                    borderColor: "#720000cb"
-                }
+                    backgroundColor: "#0bdb00cb",
+                    borderColor: "#067200cb"
+                },
                 ]
             },
             options: {
@@ -139,4 +208,7 @@ document.getElementById("refresh_avg")
     });
 
 createChart().catch(console.error);
-createAvgBarChart().catch(console.error);
+createAvgTempBarChart().catch(console.error);
+createAvgHumidityBarChart().catch(console.error);
+createAvgLightBarChart().catch(console.error);
+createAvgMoistureBarChart().catch(console.error);
