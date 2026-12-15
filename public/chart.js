@@ -83,37 +83,52 @@ async function createAvgBarChart() {
         {
             type: "bar",
             data: {
-                labels: ['Average Temperature (C)', 'Average Humidity', 'Average Light Level', 'Average Soil Moisture'],
+                labels: ['Average Temperature (C)'],
                 datasets: [{
-                    label: "Average",
+                    label: "Average Temp",
                     data: [
                         rawData[0].avg_temperature,
                     ],
-                    borderColor: "red",
-                },
-                {
-                    label: "Average",
-                    data: [
-                        rawData[0].avg_humidity,
-                    ],
-                    borderColor: "blue",
-                },
-                {
-                    label: "Average",
-                    data: [
-                        rawData[0].avg_light,
-                    ],
-                    borderColor: "yellow",
-                },
-                {
-                    label: "Average",
-                    data: [
-                        rawData[0].avg_moisture,
-                    ],
-                    borderColor: "green",
+                    backgroundColor: "red",
+                    borderColor: "#720000cb"
                 }
-                ]
+                ],
+                
+            labels: ['Average Humidity'],
+            datasets: [{
+                label: "Average Humidity",
+                data: [
+                    rawData[0].avg_humidity,
+                ],
+                backgroundColor: "blue",
+                borderColor: "#080072cb"
+            
+            }],
+            
+            labels: ['Average Light Level'],
+            datasets: [{
+                label: "Average Light",
+                data: [
+                    rawData[0].avg_light,
+                ],
+                backgroundColor: "yellow",
+                borderColor: "#707200cb"
+            }
+            ],
+            
+            labels: ['Average Soil Moisture'],
+            datasets: [{
+                label: "Average Moisture",
+                data: [
+                    rawData[0].avg_moisture,
+                ],
+                backgroundColor: "green",
+                borderColor: "#007222cb"
+            }
+            ]
+
             },
+
             options: {
                 responsive: true,
                 maintainAspectRatio: false
