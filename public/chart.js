@@ -234,7 +234,7 @@ async function fetchAverages() {
         console.log("Property:", object.property);
 
             let currentChart = object.chart;
-            currentChart.data.datasets[0].data = rawData[0][object.property];
+            currentChart.data.datasets[0].data = [rawData[0][object.property]];
             currentChart.update();
     }
 }
